@@ -1,6 +1,6 @@
 {
   "name": "topview-duel",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Eight-element 2D 1v1 arena with revised elemental skills, status effects, spells and random arenas",
   "main": "server.js",
   "scripts": {

@@ -100,3 +100,11 @@ This revision rewrites the requested skill behavior in the authoritative server 
 ## Verification notes
 
 `node --check server.js` and `node --check public/game.js` pass. This is a syntax check, not a completed two-client playtest. The game should be tested in a private Render deployment with two accounts before public use; tune durations/damage after observing real matches. Firebase web config and the Render `FIREBASE_SERVICE_ACCOUNT_JSON` secret remain deployment-specific and are intentionally not included.
+
+
+## 2.3.0 수정 사항
+- 메테오와 낙뢰의 표식이 실제 낙하 판정 전에 만료되던 문제 수정
+- 빙결창 표식의 명중 판정이 만료 처리보다 먼저 실행되도록 수정
+- 번개 덫·낙뢰 폭풍의 감전 중첩과 독의 군림의 중독 중첩 처리 보완
+- 전류 방출을 기본 번개 공격과 같은 투사체 5발 발사로 변경
+- 열매 폭격의 투사체 피해를 발당 30에서 22로 조정
