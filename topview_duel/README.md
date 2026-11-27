@@ -80,3 +80,23 @@ service cloud.firestore {
 - 워드 문서의 이미지형 스킬 설명을 참고해 얼음·번개·독·풀 캐릭터를 추가했습니다.
 - 문서의 그림은 개별 투명 스프라이트가 아니라 게임 화면 캡처/설명 이미지라서, 원본 이미지를 그대로 붙이기보다는 Canvas로 비슷한 색감과 형태를 재현했습니다.
 - 작은 글씨로 표시된 일부 지속시간/중첩 수치는 판독이 어려워 게임 내 밸런스에 맞게 근사 구현했습니다. 세부 수치는 실제 플레이 후 조정할 수 있습니다.
+
+## 2.2.0 gameplay revision
+
+This revision rewrites the requested skill behavior in the authoritative server simulation:
+
+- Flame: target-tracking meteor warning/impact, longer flame cone, slower trail ticks, expanding moving flame storm.
+- Wind: visible timed gale aura, wider/stronger wind blade, rear-position dash, thrown long-range vortex projectile.
+- Earth: forward ground fissure line, perpendicular mountain wall with displacement on placement, faster earthquake pulses.
+- Water: self-slowing distance-scaled cannon with knockback, moving wave that leaves a damaging/slow pool, stationary charged ultimate cannon with long travel and reduced damage.
+- Ice: five target-tracking falling spear markers, forward freeze cone, owner/enemy speed path, large ice-age root and release damage.
+- Lightning: shock stacks that discharge at three and retain overflow stacks, delayed marked lightning, five-ray fan, non-damaging shock field, rapid storm strikes.
+- Poison: stack-based poison ticks and visible stack counter, larger liquid pool, moving gas field, 20 HP cleanse, larger/longer poison domain.
+- Grass: vine pull with three 10-damage pulls, fruit impact pools, 7-second hit-based life steal, large world tree root and empowered state.
+- Spell F remains usable during stun/root so Cleanse can be used. The former Stab spell is displayed as Flame and deals 30 damage.
+- Four obstacle layouts are selected randomly per match. Map obstacles are server-side collision walls.
+- Player/team borders, status rings, poison/shock counters and map-specific floor palettes are rendered client-side.
+
+## Verification notes
+
+`node --check server.js` and `node --check public/game.js` pass. This is a syntax check, not a completed two-client playtest. The game should be tested in a private Render deployment with two accounts before public use; tune durations/damage after observing real matches. Firebase web config and the Render `FIREBASE_SERVICE_ACCOUNT_JSON` secret remain deployment-specific and are intentionally not included.

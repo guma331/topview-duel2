@@ -1,7 +1,7 @@
 {
   "name": "topview-duel",
-  "version": "2.1.0",
-  "description": "Eight-element authoritative 2D 1v1 arena game with selectable spells and team-color effects",
+  "version": "2.2.0",
+  "description": "Eight-element 2D 1v1 arena with revised elemental skills, status effects, spells and random arenas",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
