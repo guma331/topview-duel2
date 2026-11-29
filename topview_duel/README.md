@@ -132,3 +132,9 @@ This revision rewrites the requested skill behavior in the authoritative server 
 - 로비·캐릭터 선택·전투 HUD·전장 배경을 밝은 테마로 변경.
 
 실제 온라인 2인 대전과 Firebase/Render 환경에서의 검증은 배포 후 별도로 진행해야 합니다.
+
+## 2.6 targeted-skill correction
+- Meteor and lightning Q now use one fixed world-coordinate strike zone each. They no longer follow a live player coordinate during rendering, and no camera transform or screen-shake code is used.
+- Ice Q now creates one `iceSpearRain` zone containing five long overhead spears, rather than five separately-following zones. This prevents duplicate zone rendering and applies the five spear hits once as a single resolved cast.
+- Server state explicitly serializes the target ID and resolved state used by these effects.
+- Validation: JavaScript syntax checks and ZIP integrity check. A live two-client match has not been run in this environment.

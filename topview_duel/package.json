@@ -1,6 +1,6 @@
 {
   "name": "topview-duel",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Eight-element 2D 1v1 arena with corrected targeted meteor/lightning and overhead ice spear skills",
   "main": "server.js",
   "scripts": {
