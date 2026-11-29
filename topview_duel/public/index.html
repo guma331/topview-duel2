@@ -16,6 +16,36 @@
 .skill{min-width:92px}
 @media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{flex-direction:column;align-items:stretch}.skills{flex-wrap:wrap;justify-content:center}}
 @media(max-width:520px){.screen{padding:10px}.panel{padding:20px 14px}.cards{gap:8px}.card{padding:14px 8px;min-height:210px}.profile-settings{flex-direction:column}.profile-settings label{width:100%;justify-content:space-between}}
+
+/* 2.4 밝은 UI 테마 */
+:root{--bg:#eef3f8;--panel:#ffffff;--line:#c8d4e2;--muted:#64748b;--gold:#b7791f;--blue:#4968c8}
+body{color:#243247;background:radial-gradient(ellipse at 50% -20%,#dce8ff 0,#f2f6fb 52%,#e8eef5 100%)}
+.panel{border-color:#c7d4e5;background:linear-gradient(145deg,#ffffffed,#f3f7fcf2);box-shadow:0 20px 60px #52678322,inset 0 1px #fff}
+.eyebrow{color:#526bb0}
+h1{color:#263b65;text-shadow:0 0 24px #91a8ff55}
+.muted{color:#65758b}
+#lobby .panel{background:linear-gradient(145deg,#ffffff,#edf3fb)}
+#status,#profileBox{background:#f1f5fa;color:#40516a;border-color:#c8d5e5}
+.stat+.stat{border-left-color:#d5deea}
+.stat span{color:#64748b}
+.card{border-color:#ccd7e5;background:linear-gradient(150deg,#fff,#edf3fa);color:#243247;box-shadow:0 5px 16px #50627a12}
+.card small{color:#64748b}
+.skill-mini{color:#53647a}
+.profile-settings label{color:#41516a}
+.profile-settings input,.profile-settings select{border-color:#c4d1e0;background:#fff;color:#243247}
+.health{border-color:#c1ccda;background:#e2e8f0}
+.hptext{color:#65758b}
+canvas{border-color:#b6c5d8;background:#edf2f7;box-shadow:0 15px 40px #50627a20}
+.arena-top{color:#34445a;text-shadow:0 1px 3px #fff}
+.skill{border-color:#c4d1e0;background:linear-gradient(145deg,#fff,#edf3fa);color:#243247;box-shadow:0 4px 12px #50627a12}
+.skill .key{color:#536db5}
+.skill .cd{color:#9a6b17}
+.skill .shade{background:#dce5f1b8}
+.status-pill{border-color:#c5d2e2;background:#fff;color:#3c4d64}
+#result{background:#dce5f0eF}
+.resultbox{border-color:#b8c8df;background:linear-gradient(145deg,#fff,#edf3fa);box-shadow:0 0 70px #52678322;color:#243247}
+#tooltip{color:#64748b}
+
 </style>
 </head>
 <body>
