@@ -177,13 +177,13 @@ function castSkill(room,p,kind,angle) {
     if(kind==='t'){p.castingUntil=now+850;p.castingAngle=angle;p.input.x=0;p.input.y=0;setTimeout(()=>{const live=rooms.get(room.id)?.players[p.id];if(live&&live.hp>0){spawnProjectile(room,live,'t',live.castingAngle,{speed:760,range:1700,radius:42,damage:0,effect:{distanceScale:.11,baseDamage:45,minDamage:45,maxDamage:105,slow:1,knock:170}});}},850);}
   }
   if(c==='ice'){
-    if(kind==='q'){for(let i=0;i<5;i++){const off=(i-2)*.105;setTimeout(()=>{const live=rooms.get(room.id)?.players[p.id];if(live&&live.hp>0)spawnProjectile(room,live,'q',angle+off,{speed:650,range:620,radius:17,damage:12,color:'#9deaff',effect:{iceSpear:true,bind:.35}});},i*95);}}
+    if(kind==='q'){for(let i=0;i<5;i++){const off=(i-2)*.34;zone('iceSpearMark',enemy.x,enemy.y,{radius:18,duration:.62+i*.07,lifetime:1.35,followTarget:enemy.id,offsetAngle:off,offset:22,damage:12,bind:.45,color:'#9deaff'});}}
     if(kind==='e'){zone('iceBreath',p.x,p.y,{angle,radius:230,cone:Math.PI*.62,duration:.55,damage:0,freeze:4});}
     if(kind==='r'){zone('icePath',p.x,p.y,{angle,length:Math.min(620,dist(p,enemy)),width:78,duration:8,damage:0,slow:1.5,ownerHaste:true});}
     if(kind==='t'){zone('iceAge',p.x,p.y,{radius:300,duration:1.4,damage:70,bind:1.4,stun:1.4,freeze:1.4,shieldOwner:45});}
   }
   if(c==='lightning'){
-    if(kind==='q'){zone('lightningMark',enemy.x,enemy.y,{radius:66,duration:1.0,lifetime:1.35,damage:25,stun:.7,shock:5,impactAt:0});}
+    if(kind==='q'){zone('lightningMark',enemy.x,enemy.y,{radius:66,duration:.8,lifetime:1.25,followTarget:enemy.id,damage:25,stun:.7,shock:5,impactAt:0});}
     if(kind==='e'){for(let i=0;i<5;i++){const shotAngle=angle+(i-2)*.14;proj(kind,shotAngle,{speed:680,range:520,radius:9,damage:3,effect:{shock:1}});}p.slowSelfUntil=now+250;}
     if(kind==='r'){zone('lightningTrap',p.x+dir.x*110,p.y+dir.y*110,{radius:145,duration:13,damage:0,shock:1,slow:2.5,tickEvery:1000});}
     if(kind==='t'){zone('lightningStorm',enemy.x,enemy.y,{radius:245,duration:3.8,damage:4,tickEvery:145,shock:1,stun:.18,maxHits:25,strikeAt:0,strikeX:enemy.x,strikeY:enemy.y});}
@@ -248,8 +248,8 @@ function updateZones(room,now) {
       if(!z.resolved&&now>=z.createdAt+z.duration*1000){
         z.resolved=true;
         if(target&&target.hp>0){
-          if(z.type==='meteorMark'){z.impactAt=now;damage(target,30,z.owner,z.color);addBurn(target,4,5,.4);if(!(target.worldTreeUntil>now&&target.character==='grass'))target.stunUntil=Math.max(target.stunUntil,now+800);io.to(room.id).emit('hitEffect',{x:target.x,y:target.y,damage:30,color:'#ff713d',character:'flame'});}
-          else{z.impactAt=now;damage(target,25,z.owner,z.color);if(!(target.worldTreeUntil>now&&target.character==='grass'))target.stunUntil=Math.max(target.stunUntil,now+700);addShock(target,z.shock||5,z.owner);io.to(room.id).emit('hitEffect',{x:target.x,y:target.y,damage:25,color:'#fff36a',character:'lightning'});}
+          if(z.type==='meteorMark'){z.impactAt=now;damage(target,z.damage||30,z.owner,z.color);addBurn(target,4,5,.4);if(!(target.worldTreeUntil>now&&target.character==='grass'))target.stunUntil=Math.max(target.stunUntil,now+800);io.to(room.id).emit('hitEffect',{x:target.x,y:target.y,damage:30,color:'#ff713d',character:'flame'});}
+          else{z.impactAt=now;damage(target,z.damage||25,z.owner,z.color);if(!(target.worldTreeUntil>now&&target.character==='grass'))target.stunUntil=Math.max(target.stunUntil,now+700);addShock(target,z.shock||5,z.owner);io.to(room.id).emit('hitEffect',{x:target.x,y:target.y,damage:25,color:'#fff36a',character:'lightning'});}
         }
       }
     }
@@ -257,8 +257,8 @@ function updateZones(room,now) {
       const target=room.players[z.followTarget];
       if(target){z.x=target.x+Math.cos(z.offsetAngle||0)*(z.offset||18);z.y=target.y+Math.sin(z.offsetAngle||0)*(z.offset||18);}
       if(!z.resolved&&now>=z.createdAt+z.duration*1000){
-        z.resolved=true;
-        if(target&&target.hp>0&&dist(z,target)<60){target.bindUntil=Math.max(target.bindUntil,now+(z.bind||.3)*1000);if(target.frozenUntil>Date.now()){target.frozenUntil=0;target.stunUntil=0;damage(target,30,z.owner,'#b8f5ff');}}
+        z.resolved=true; z.impactAt=now;
+        if(target&&target.hp>0){damage(target,z.damage||12,z.owner,'#9deaff');target.bindUntil=Math.max(target.bindUntil,now+(z.bind||.45)*1000);if(target.frozenUntil>Date.now()){target.frozenUntil=0;target.stunUntil=0;damage(target,15,z.owner,'#b8f5ff');}}
       }
     }
     if(z.type==='earthLine'){const a=z.angle,dx=Math.cos(a),dy=Math.sin(a);for(const t of Object.values(room.players)){if(t.id===z.owner)continue;const rx=t.x-z.x,ry=t.y-z.y,along=rx*dx+ry*dy,side=Math.abs(-rx*dy+ry*dx);if(along>0&&along<z.length&&side<z.width/2&&(z.hitAt[t.id]||0)<now){damage(t,z.damage,z.owner,z.color);knockback(t,owner||z,z.knock);z.hitAt[t.id]=now+220;}}}
